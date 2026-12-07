@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dell PowerEdge R720 内存槽位诊断看板">
+  <title>内存槽位看板 · PowerEdge R720</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./snapshot.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 10v4m4-4v4m4-4v4M7 17v2m5-2v2m5-2v2M7 5v2m5-2v2m5-2v2"/></svg></span>
+        <span class="brand-name">R720 <span>硬件诊断</span></span>
+      </div>
+      <span class="pill" id="connection" data-tone="idle"><i aria-hidden="true"></i><span id="connection-text">离线快照</span></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span></span> DELL POWEREDGE R720</p>
+        <h1 id="page-title">内存槽位看板</h1>
+        <p class="hero-text">按 CPU 和通道定位故障、禁用及未检测到的 DIMM。</p>
+        <p class="freshness" id="freshness" role="status" aria-atomic="true"></p>
+      </div>
+      <a id="spotlight" class="spotlight" href="#slot-detail">
+        <div class="spot-icon" aria-hidden="true">!</div>
+        <div><span class="spot-kicker" id="spot-kicker">上次自检 · 优先复查</span>
+        <strong id="spot-title">DIMM A3</strong><span id="spot-note">内存训练和测试均失败</span></div>
+        <span class="spot-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <div class="source-strip"><div><span class="source-tag" id="source-tag">记录</span><span id="source-message">显示最近一次已核实的自检记录。</span></div><button class="text-button" type="button" id="snapshot-toggle" hidden>查看上次自检</button></div>
+
+    <section class="summary" id="summary" aria-label="各状态槽位数量"></section>
+
+    <section class="inventory" aria-labelledby="inventory-title">
+      <div class="section-head">
+        <div><h2 id="inventory-title">槽位分布</h2><p>每行对应一条通道。点击槽位查看判断依据。</p></div>
+        <div class="filters" id="filters" role="group" aria-label="筛选槽位">
+          <button data-filter="all" type="button" aria-pressed="true">全部</button>
+          <button data-filter="review" type="button" aria-pressed="false">需排查</button>
+          <button data-filter="unknown" type="button" aria-pressed="false">未知</button>
+        </div>
+      </div>
+      <div class="banks" id="banks"></div>
+      <p class="empty-filter" id="empty-filter" hidden>这个筛选条件下没有槽位。</p>
+    </section>
+
+    <section id="slot-detail" class="detail" aria-labelledby="detail-title" tabindex="-1">
+      <div class="detail-main">
+        <p class="eyebrow">槽位详情</p>
+        <div class="detail-heading"><h2 id="detail-title">DIMM A3</h2><span id="detail-badge" class="state-badge"></span></div>
+        <p class="detail-location" id="detail-location"></p>
+        <p id="detail-reason" class="detail-reason"></p>
+        <ul id="detail-evidence" class="evidence" hidden></ul>
+      </div>
+      <div class="detail-action"><p class="eyebrow">排查建议</p><p id="detail-advice"></p><a href="https://dl.dell.com/topicspdf/poweredge-r720_owners-manual_en-us.pdf" target="_blank" rel="noopener noreferrer">Dell R720 内存安装指南 ↗</a></div>
+    </section>
+
+    <section class="events" id="events-section" aria-labelledby="events-title" hidden>
+      <h2 id="events-title">iDRAC 内存事件</h2><p>这些是日志里的历史线索。当前状态以上方槽位读数为准。</p><ul id="events"></ul>
+    </section>
+    <noscript><p>请在浏览器中启用 JavaScript 以查看槽位分布。上次自检：A3 测试失败；A5、A6、A9、B6、B7、B10、B11 被 BIOS 禁用。</p></noscript>
+  </main>
+  <footer class="wrap footer"><span>PowerEdge R720 · DIMM 槽位图</span><span>只读诊断</span></footer>
+</body>
+</html>
